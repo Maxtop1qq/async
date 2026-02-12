@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JSON Placeholder App</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1><i class="fas fa-database"></i> JSON Placeholder Demo</h1>
+        <p class="subtitle">Демонстрация работы с REST API</p>
+      </header>
+
+      <div class="controls">
+        <div class="resource-selector">
+          <button class="btn active" data-resource="posts">
+            <i class="fas fa-file-alt"></i> Посты
+          </button>
+          <button class="btn" data-resource="comments">
+            <i class="fas fa-comments"></i> Комментарии
+          </button>
+          <button class="btn" data-resource="albums">
+            <i class="fas fa-images"></i> Альбомы
+          </button>
+          <button class="btn" data-resource="photos">
+            <i class="fas fa-camera"></i> Фото
+          </button>
+          <button class="btn" data-resource="todos">
+            <i class="fas fa-tasks"></i> Задачи
+          </button>
+          <button class="btn" data-resource="users">
+            <i class="fas fa-users"></i> Пользователи
+          </button>
+        </div>
+
+        <div class="action-buttons">
+          <button id="fetchAll" class="btn primary">
+            <i class="fas fa-download"></i> Загрузить данные
+          </button>
+          <button id="addItem" class="btn success">
+            <i class="fas fa-plus"></i> Добавить
+          </button>
+          <button id="clearAll" class="btn danger">
+            <i class="fas fa-trash"></i> Очистить
+          </button>
+        </div>
+      </div>
+
+      <div class="status-bar">
+        <div class="loading hidden">
+          <i class="fas fa-spinner fa-spin"></i> Загрузка...
+        </div>
+        <div class="error hidden">
+          <i class="fas fa-exclamation-triangle"></i>
+          <span id="errorMsg"></span>
+        </div>
+        <div class="success hidden">
+          <i class="fas fa-check-circle"></i> <span id="successMsg"></span>
+        </div>
+      </div>
+
+      <div class="data-container">
+        <div class="stats">
+          <span id="itemCount">Загружено: 0 элементов</span>
+          <span id="currentResource">Текущий ресурс: posts</span>
+        </div>
+
+        <div class="data-display">
+          <pre id="dataOutput">Данные появятся здесь...</pre>
+        </div>
+      </div>
+
+      <div class="forms">
+        <div class="form-container">
+          <h3><i class="fas fa-edit"></i> Добавить новый пост</h3>
+          <form id="addForm">
+            <div class="form-group">
+              <label for="title">Заголовок:</label>
+              <input
+                type="text"
+                id="title"
+                placeholder="Введите заголовок"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label for="body">Содержание:</label>
+              <textarea
+                id="body"
+                rows="3"
+                placeholder="Введите текст"
+                required
+              ></textarea>
+            </div>
+            <div class="form-group">
+              <label for="userId">ID пользователя:</label>
+              <input type="number" id="userId" value="1" min="1" max="10" />
+            </div>
+            <button type="submit" class="btn primary">
+              <i class="fas fa-paper-plane"></i> Отправить
+            </button>
+          </form>
+        </div>
+        <div class="form-container">
+          <h3><i class="fas fa-search"></i> Поиск по ID</h3>
+          <form id="searchForm">
+            <div class="form-group">
+              <label for="searchId">ID элемента:</label>
+              <input
+                type="number"
+                id="searchId"
+                min="1"
+                max="100"
+                placeholder="1-100"
+              />
+            </div>
+            <div class="button-group">
+              <button type="submit" class="btn primary">
+                <i class="fas fa-search"></i> Найти
+              </button>
+              <button type="button" id="updateItem" class="btn warning">
+                <i class="fas fa-sync"></i> Обновить
+              </button>
+              <button type="button" id="deleteItem" class="btn danger">
+                <i class="fas fa-trash"></i> Удалить
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <footer>
+        <p>JSON Placeholder API Demo</p>
+      </footer>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
